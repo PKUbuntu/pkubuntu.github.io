@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKUbuntu - Open Source Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 60px;
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 48px;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tagline {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 60px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+        }
+        
+        /* Project Cards */
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+        
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .project-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        
+        .project-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .project-status.development {
+            background: rgba(234, 179, 8, 0.2);
+            color: #eab308;
+        }
+        
+        .project-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .project-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+        }
+        
+        /* Demo Link */
+        .demo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #3b82f6;
+            font-size: 0.875rem;
+            margin-top: 12px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 60px;
+            color: #64748b;
+        }
+        
+        footer a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .projects {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="avatar">⚛️</div>
+            <h1>PKUbuntu</h1>
+            <p class="tagline">探索 AI、Agent 与开发者工具的无限可能</p>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">开源项目</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">AI</div>
+                    <div class="stat-label">研究方向</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Open</div>
+                    <div class="stat-label">开源精神</div>
+                </div>
+            </div>
+        </header>
+        
+        <section class="section">
+            <h2 class="section-title">🚀 已发布项目</h2>
+            <div class="projects">
+                <!-- A2UI Demo -->
+                <a href="https://github.com/PKUbuntu/a2ui-demo" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">A2UI Demo</span>
+                        <span class="project-status">✅ 在线</span>
+                    </div>
+                    <p class="project-description">A2UI 协议演示网站，展示 Agent to UI 实时渲染能力。支持 JSONL 消息流驱动 Canvas 渲染。</p>
+                    <div class="demo-link">🔗 pkubuntu.github.io/a2ui-demo</div>
+                    <div class="project-tags">
+                        <span class="tag">A2UI</span>
+                        <span class="tag">Canvas</span>
+                        <span class="tag">Agent</span>
+                    </div>
+                </a>
+                
+                <!-- Pen Viewer -->
+                <a href="https://github.com/PKUbuntu/pen-viewer" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">Pen Viewer</span>
+                        <span class="project-status">✅ 在线</span>
+                    </div>
+                    <p class="project-description">.pen 设计文件 Web 渲染器，支持 Pencil.dev 开放格式的可视化展示。</p>
+                    <div class="demo-link">🔗 pkubuntu.github.io/pen-viewer</div>
+                    <div class="project-tags">
+                        <span class="tag">Design</span>
+                        <span class="tag">Renderer</span>
+                        <span class="tag">.pen</span>
+                    </div>
+                </a>
+                
+                <!-- 测龙 -->
+                <a href="https://github.com/PKUbuntu/celong-analyzer" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">测龙分析器</span>
+                        <span class="project-status development">🔨 开发中</span>
+                    </div>
+                    <p class="project-description">基于 Playwright 的页面分析工具，提取无障碍树并支持人工确认流程。</p>
+                    <div class="project-tags">
+                        <span class="tag">Playwright</span>
+                        <span class="tag">A11y</span>
+                        <span class="tag">React</span>
+                    </div>
+                </a>
+                
+                <!-- Memu AI Phone -->
+                <a href="https://github.com/PKUbuntu/memu-aiphone-pg" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">Memu AI Phone</span>
+                        <span class="project-status development">🔨 开发中</span>
+                    </div>
+                    <p class="project-description">使用 adb/uiautomate2 实现的 AI 手机原型，类似豆包的自动化操作。</p>
+                    <div class="project-tags">
+                        <span class="tag">Android</span>
+                        <span class="tag">ADB</span>
+                        <span class="tag">AI</span>
+                    </div>
+                </a>
+                
+                <!-- HULAT MVP -->
+                <a href="https://github.com/PKUbuntu/hulat-mvp" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">HULAT MVP</span>
+                        <span class="project-status development">🔨 开发中</span>
+                    </div>
+                    <p class="project-description">Human LLM 自动化测试平台，探索人类与大模型的协作测试模式。</p>
+                    <div class="project-tags">
+                        <span class="tag">LLM</span>
+                        <span class="tag">Testing</span>
+                        <span class="tag">Human-AI</span>
+                    </div>
+                </a>
+                
+                <!-- Hello CI/CD -->
+                <a href="https://github.com/PKUbuntu/hello-cicd" class="project-card" target="_blank">
+                    <div class="project-header">
+                        <span class="project-name">Hello CI/CD</span>
+                        <span class="project-status">✅ 在线</span>
+                    </div>
+                    <p class="project-description">CI/CD 实验项目，验证 GitHub Actions 工作流配置。</p>
+                    <div class="project-tags">
+                        <span class="tag">CI/CD</span>
+                        <span class="tag">GitHub Actions</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">🎯 研究方向</h2>
+            <div class="projects">
+                <div class="project-card" style="cursor: default;">
+                    <span class="project-name">🤖 AI Agent</span>
+                    <p class="project-description">探索 AI Agent 架构、工具链和自动化系统，构建智能助手与开发工具。</p>
+                </div>
+                <div class="project-card" style="cursor: default;">
+                    <span class="project-name">🎨 Design-as-Code</span>
+                    <p class="project-description">研究设计文件的可编程性，推动设计与代码的无缝衔接。</p>
+                </div>
+                <div class="project-card" style="cursor: default;">
+                    <span class="project-name">🔧 Developer Tools</span>
+                    <p class="project-description">打造提升开发效率的工具链，自动化重复性工作。</p>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Made with ❤️ by <a href="https://github.com/PKUbuntu" target="_blank">PKUbuntu</a></p>
+            <p style="margin-top: 8px; font-size: 0.85rem;">© 2026 · Powered by GitHub Pages</p>
+        </footer>
+    </div>
+</body>
+</html>
