@@ -207,6 +207,20 @@
             margin-top: 12px;
         }
         
+        .github-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #64748b;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            text-decoration: none;
+        }
+        
+        .github-link:hover {
+            color: #94a3b8;
+        }
+        
         /* Footer */
         footer {
             text-align: center;
@@ -263,13 +277,14 @@
             <h2 class="section-title">🚀 已发布项目</h2>
             <div class="projects">
                 <!-- A2UI Demo -->
-                <a href="https://github.com/PKUbuntu/a2ui-demo" class="project-card" target="_blank">
+                <a href="https://pkubuntu.github.io/a2ui-demo/" class="project-card" target="_blank">
                     <div class="project-header">
                         <span class="project-name">A2UI Demo</span>
                         <span class="project-status">✅ 在线</span>
                     </div>
                     <p class="project-description">A2UI 协议演示网站，展示 Agent to UI 实时渲染能力。支持 JSONL 消息流驱动 Canvas 渲染。</p>
-                    <div class="demo-link">🔗 pkubuntu.github.io/a2ui-demo</div>
+                    <div class="demo-link">🔗 点击查看演示</div>
+                    <div class="github-link" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://github.com/PKUbuntu/a2ui-demo', '_blank');">📦 GitHub 仓库</div>
                     <div class="project-tags">
                         <span class="tag">A2UI</span>
                         <span class="tag">Canvas</span>
@@ -278,13 +293,14 @@
                 </a>
                 
                 <!-- Pen Viewer -->
-                <a href="https://github.com/PKUbuntu/pen-viewer" class="project-card" target="_blank">
+                <a href="https://pkubuntu.github.io/pen-viewer/" class="project-card" target="_blank">
                     <div class="project-header">
                         <span class="project-name">Pen Viewer</span>
                         <span class="project-status">✅ 在线</span>
                     </div>
                     <p class="project-description">.pen 设计文件 Web 渲染器，支持 Pencil.dev 开放格式的可视化展示。</p>
-                    <div class="demo-link">🔗 pkubuntu.github.io/pen-viewer</div>
+                    <div class="demo-link">🔗 点击查看演示</div>
+                    <div class="github-link" onclick="event.preventDefault(); event.stopPropagation(); window.open('https://github.com/PKUbuntu/pen-viewer', '_blank');">📦 GitHub 仓库</div>
                     <div class="project-tags">
                         <span class="tag">Design</span>
                         <span class="tag">Renderer</span>
